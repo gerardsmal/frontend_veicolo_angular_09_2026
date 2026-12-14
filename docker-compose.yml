@@ -1,0 +1,14 @@
+name: vehicles-market
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: vehicles-market:latest
+    container_name: vehicles-market
+
+    ports:
+      - "80:80"
+
+    restart: unless-stopped

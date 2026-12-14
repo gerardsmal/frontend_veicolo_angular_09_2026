@@ -1,0 +1,72 @@
+<mat-toolbar>
+    @if (auth.grant().isLogged){
+    <button matIconButton [matMenuTriggerFor]="menu" class="example-icon"
+        aria-label="Example icon-button with menu icon">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="changePWD()">
+            <mat-icon>password</mat-icon>
+            <span>Cambio password</span>
+        </button>
+        <button mat-menu-item (click)="profile()">
+            <mat-icon>person</mat-icon>
+            <span>Profile</span>
+        </button>
+    </mat-menu>
+    }
+    <img src="logo.png" class="logo">
+
+    @if (auth.grant().userId) {
+
+    <div class="user-info">
+        <span class="welcome">Ciao {{ auth.grant().userId }}</span>
+    </div>
+    }
+
+    <span class="example-spacer"></span>
+    <button mat-icon-button class="example-icon" aria-label="Home page" matTooltip="Home Page"
+        [routerLink]="['/dash','home']">
+        <mat-icon>home</mat-icon>
+    </button>
+
+
+    @if (auth.grant().isLogged){
+        @if (auth.grant().carelloSize >0){
+        <div class="icon-with-label" matTooltip="Gestione del Carrello" [routerLink]="['/dash','carello']">
+            <button mat-icon-button aria-label="Carrello" matBadge={{auth.grant().carelloSize}}>
+                <img src="cart.svg" class="menu-icon-img" />
+            </button>
+        </div>
+        }    
+    }
+
+
+    <button matIconButton class="example-icon" aria-label="Example icon-button with share icon" (click)="login()">
+        <mat-icon>login</mat-icon>
+    </button>
+
+
+    <button matIconButton class="example-icon" aria-label="Example icon-button with share icon" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+    </button>
+</mat-toolbar>
+
+<mat-drawer-container class="example-container">
+    <mat-drawer mode="side" [opened]="auth.grant().isAdmin" class="side-menu">
+        <mat-list role="list">
+            <mat-list-item role="listitem" routerLink="home" [routerLinkActive]="'active'">
+                Home</mat-list-item>
+
+            @if (auth.grant().isAdmin){
+            <mat-list-item role="listitem" routerLink="utente" [routerLinkActive]="'active'">
+                Gestione utente</mat-list-item>
+            <mat-list-item role="listitem" routerLink="veicoli" [routerLinkActive]="'active'">
+                Gestione veicoli</mat-list-item>
+
+            }
+        </mat-list></mat-drawer>
+    <mat-drawer-content>
+        <router-outlet></router-outlet>
+    </mat-drawer-content>
+</mat-drawer-container>
