@@ -49,7 +49,7 @@ export class Login {
 
         this.auth.setAutentificated(resp);
 
-        console.log('[LoginDialog] dopo login, isAutentificated =', this.auth.isAutentificated());
+        console.log('[LoginDialog] dopo login, isAutentificated =', this.auth.grant().isLogged);
 
 
         this.dialogRef.close(true);

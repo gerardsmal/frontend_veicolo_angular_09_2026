@@ -39,7 +39,7 @@ export class CarelloFacadeService {
     *  control uetente logged
     */
     private controllaAutenticazione(): Observable<unknown> {
-        if (this.auth.isAutentificated()) {
+        if (this.auth.grant().isLogged) {
             return new Observable(observer => {
                 observer.next(true);  // set return code to true
                 observer.complete();

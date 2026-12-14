@@ -13,10 +13,10 @@ export class AutentificazioneServices {
     private readonly authServices = inject(AuthServices);
 
     getBaseUrl(): string {
-        return this.settings.apiUrl + 'auth/';
+        return this.settings.apiUrl + 'utente/';
     }
     login(body: LoginReq): Observable<MeDTO> {
-        return this.http.post<LoginDTO>(this.getBaseUrl() + "login", body, { withCredentials: true })
+        return this.http.post<LoginDTO>(this.getBaseUrl() + "public/login", body, { withCredentials: true })
             .pipe(
                 tap(resp => {
                     this.authServices.setToken(resp.accessToken);
@@ -25,12 +25,12 @@ export class AutentificazioneServices {
             );
     }
     me(): Observable<MeDTO> {
-        return this.http.get<MeDTO>(this.getBaseUrl() + "me").pipe(
+        return this.http.get<MeDTO>(this.getBaseUrl() + "public/me").pipe(
             tap(user => this.authServices.setAutentificated(user))
         );
     }
     logout(){
-        return this.http.post(this.getBaseUrl() + 'logout', {}, { withCredentials: true })
+        return this.http.post(this.getBaseUrl() + 'public/logout', {}, { withCredentials: true })
     }
     /*
     * Contiene la richiesta di refresh in corso.
@@ -47,7 +47,7 @@ export class AutentificazioneServices {
             return this.refreshRequest$;
         }
 
-        this.refreshRequest$ = this.http.post<LoginDTO>(this.getBaseUrl() + "refresh", {}, { withCredentials: true })
+        this.refreshRequest$ = this.http.post<LoginDTO>(this.getBaseUrl() + "public/refresh", {}, { withCredentials: true })
             .pipe(
                 tap(resp => { this.authServices.setToken(resp.accessToken) }),
                 catchError(error => {  // in case of error

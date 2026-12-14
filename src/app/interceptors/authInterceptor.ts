@@ -10,8 +10,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const token = authService.grant().token;
 
     const publicUrls = [
-        '/rest/auth/login',
-        '/rest/auth/refresh',
+        '/rest/utente/public/login',
+        '/rest/utente/public/refresh',
         '/public/',
         '/images/'
     ];

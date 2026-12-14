@@ -10,7 +10,7 @@ export class AuthServices {
         token: null,
         isAdmin: false,
         isLogged: false,
-        userId: null as string | null,
+        userId: null as number | null,
         carelloSize: null as number | null
     })
 
@@ -51,14 +51,6 @@ export class AuthServices {
             ...grant,     // copia tutte le proprieta di grant
             carelloSize: carello
         }));
-    }
-
-    isAutentificated(): boolean {
-        return this.grant().isLogged;
-    }
-
-    isRoleAdmin() {
-        return this.grant().isAdmin;
     }
 
 }

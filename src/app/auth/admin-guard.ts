@@ -5,5 +5,5 @@ import { inject } from '@angular/core';
 export const adminGuard: CanActivateFn = (route, state) => {
     const authServices = inject(AuthServices);
 
-  return authServices.isRoleAdmin();
+  return authServices.grant().isAdmin;
 };

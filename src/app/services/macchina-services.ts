@@ -12,7 +12,7 @@ export class MacchinaServices {
     private veicoliServices = inject(VeicoliServices);
 
     getBaseUrl(): string {
-        return this.settings.apiUrl + 'macchina/';
+        return this.settings.apiUrl + 'veicolo/macchina/';
     }
 
     create(body: {}) {

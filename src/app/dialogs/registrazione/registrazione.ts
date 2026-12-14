@@ -17,7 +17,7 @@ import { UtenteServices } from '../../services/utente-services';
   styleUrl: './registrazione.css',
 })
 export class Registrazione implements OnInit{
-   account = signal<any>(null);
+  account = signal<any>(null);
   mod: any;
   msg = signal('');
 
@@ -40,7 +40,7 @@ export class Registrazione implements OnInit{
     @Inject(MAT_DIALOG_DATA) private data: any,
     private dialogRef: MatDialogRef<Registrazione>
   ){
-if (data) {
+    if (data) {
       this.account.set(data.account);
       this.mod = data.mode;
     }
@@ -108,7 +108,7 @@ if (data) {
         })
       })
   }
-onSubmitCreate() {
+  onSubmitCreate() {
     this.msg.set("");
     console.log(this.updateForm.value.password + "/" + this.updateForm.value.passwordControl);
     if (this.updateForm.value.password != this.updateForm.value.passwordControl) {
@@ -141,8 +141,4 @@ onSubmitCreate() {
       })
     })
   }
-
-
-
-
 }

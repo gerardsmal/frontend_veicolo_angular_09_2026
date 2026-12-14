@@ -7,6 +7,6 @@ const authservices = inject(AuthServices);
   const routing = inject(Router); 
 
       
-  return authservices.isAutentificated();
+  return authservices.grant().isLogged;
 
 };

@@ -46,7 +46,7 @@ export class UtenteServices {
             .pipe(tap(() => this.list()));
     }
 
-    findByUserName(id?: string) {
+    findByUserName(id?: number) {
         return this.http.get(this.getBaseUrl() + "user/getById");
     }
 

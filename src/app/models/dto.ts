@@ -7,7 +7,7 @@ export interface LoginDTO{
   tokenType:string
 }
 export interface MeDTO{
-  id:string,
+  id:number,
 	role:string,
 	mailValidate:string,
   carelloSize:number

@@ -14,7 +14,7 @@ export class AttibutiServices {
     marcaList = signal<any[]>([]);
 
     getBaseUrl(): string {
-        return this.settings.apiUrl;
+        return this.settings.apiUrl + 'veicolo/';
     }
     listTipoVeicolo() {
         return this.http.get(this.getBaseUrl() + "tipoVeicolo/public/list")

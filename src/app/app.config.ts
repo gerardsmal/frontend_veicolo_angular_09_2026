@@ -18,7 +18,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: APP_SETTING,
       useValue: {
-        apiUrl: 'http://localhost:9090/rest/',
+        apiUrl: 'http://localhost:8080/rest/',
         pageSize: 4
       }
     },
