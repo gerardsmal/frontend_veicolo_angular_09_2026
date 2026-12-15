@@ -41,7 +41,7 @@ export class Login {
   onSubmit(signin: NgForm) {
     this.account.login({
       userName: signin.form.value.userName,
-      pwd: signin.form.value.password
+      password: signin.form.value.password
     }).subscribe({
       next: (resp: MeDTO) => {
         this.msg.set("");

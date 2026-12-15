@@ -7,6 +7,7 @@ import { autentificateGuard } from './auth/autentificate-guard';
 import { adminGuard } from './auth/admin-guard';
 import { Carello } from './componenti/carello/carello';
 import { ResetPassword } from './componenti/reset-password/reset-password';
+import { EmailValidation } from './componenti/email-validation/email-validation';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'dash', pathMatch: 'full' },
@@ -19,5 +20,6 @@ export const routes: Routes = [
             { path: 'veicoli', component: GestioneVeicoli, canActivate: [autentificateGuard, adminGuard] },
         ]
     },
+    { path: 'emailValidation/:id', component: EmailValidation },
     { path: 'resetPassword/:id', component: ResetPassword },
 ];

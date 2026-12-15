@@ -1,6 +1,6 @@
 export interface LoginReq {
   userName: string;
-  pwd: string;
+  password: string;
 }
 export interface LoginDTO{
   accessToken:string,
@@ -8,7 +8,8 @@ export interface LoginDTO{
 }
 export interface MeDTO{
   id:number,
+  userName:string,
 	role:string,
-	mailValidate:string,
+	mailValidate:boolean,
   carelloSize:number
 }

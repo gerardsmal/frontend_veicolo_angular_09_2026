@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { RouterLink, RouterOutlet, RouterLinkActive, Router } from "@angular/router";
@@ -14,11 +14,15 @@ import { Registrazione } from '../../dialogs/registrazione/registrazione';
 import { ChangePassword } from '../../dialogs/change-password/change-password';
 import { AutentificazioneServices } from '../../security/autentificazione-services';
 import { MatBadgeModule } from '@angular/material/badge';
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-dashboard',
   imports: [MatSidenavModule, MatListModule, RouterLink, RouterOutlet, RouterLinkActive, MatIconModule,
-    MatButtonModule, MatToolbarModule, MatMenuModule, MatBadgeModule
+    MatButtonModule, MatToolbarModule, MatMenuModule, MatBadgeModule, MatCardModule, MatCheckboxModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
@@ -31,6 +35,7 @@ export class Dashboard {
   private readonly utenteServices = inject(UtenteServices);
   private readonly autentificazioneServices = inject(AutentificazioneServices);
 
+  loading = signal(false);
   constructor() { }
 
   login() {
@@ -84,5 +89,21 @@ export class Dashboard {
         }
       })
 
+  }
+
+   onResendChange(e: MatCheckboxChange) {
+    if (e.checked) {
+      this.loading.set(true);
+      this.utenteServices.sendValidationMail()
+        .subscribe({
+          next: ((r: any) => {
+            e.source.checked = false;
+             this.loading.set(false);
+          }),
+          error: ((r: any) => {
+            console.log("error:" + r.error.msg)
+          })
+        })
+   }
   }
 }

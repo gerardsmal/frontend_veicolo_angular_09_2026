@@ -20,7 +20,18 @@
     @if (auth.grant().userId) {
 
     <div class="user-info">
-        <span class="welcome">Ciao {{ auth.grant().userId }}</span>
+        <span class="welcome">Ciao {{ auth.grant().userName }}</span>
+
+ @if (!auth.grant().mailValidate){
+        <mat-card class="warning-card">
+            Mail non validata.
+            <mat-checkbox (change)="onResendChange($event)">Resend mail</mat-checkbox>
+        @if (loading()){
+            <mat-spinner diameter="30"></mat-spinner>
+        }
+        </mat-card>
+        }
+
     </div>
     }
 

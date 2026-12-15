@@ -29,3 +29,10 @@
     max-width: 100%;
     height: auto;
 }
+.warning-card {
+  display: inline-block;
+  background-color: #bfdcf674;
+  color: black;
+  padding: 8px 12px;
+  font-size: 12px;
+}

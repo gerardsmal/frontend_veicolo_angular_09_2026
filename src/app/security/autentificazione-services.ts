@@ -25,7 +25,8 @@ export class AutentificazioneServices {
             );
     }
     me(): Observable<MeDTO> {
-        return this.http.get<MeDTO>(this.getBaseUrl() + "public/me").pipe(
+        console.log("execute me")
+        return this.http.get<MeDTO>(this.getBaseUrl() + "user/me").pipe(
             tap(user => this.authServices.setAutentificated(user))
         );
     }

@@ -11,7 +11,9 @@ export class AuthServices {
         isAdmin: false,
         isLogged: false,
         userId: null as number | null,
-        carelloSize: null as number | null
+        userName: null as string | null,
+        carelloSize: null as number | null,
+        mailValidate: null as boolean | null
     })
 
     setToken(token: string) {
@@ -30,7 +32,9 @@ export class AuthServices {
             isLogged: true,
             isAdmin: admin,
             userId: user.id,
-            carelloSize: user.carelloSize
+            userName: user.userName,
+            carelloSize: user.carelloSize,
+            mailValidate: user.mailValidate
         }));
 
     }
@@ -42,7 +46,9 @@ export class AuthServices {
             isAdmin: false,
             isLogged: false,
             userId: null,
-            carelloSize: 0
+            userName: null,
+            carelloSize: 0,
+            mailValidate: false
         });
     }
 

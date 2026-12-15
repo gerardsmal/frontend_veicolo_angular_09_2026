@@ -47,7 +47,7 @@ export class UtenteServices {
     }
 
     findByUserName(id?: number) {
-        return this.http.get(this.getBaseUrl() + "user/getById");
+        return this.http.get(this.getBaseUrl() + "user/findById");
     }
 
     changePwd(body: {}) {
@@ -61,6 +61,14 @@ export class UtenteServices {
     
     resetPassword(body: {}) {
         return this.http.patch(this.getBaseUrl() + "public/resetPassword", body);
+    }
+
+    sendValidationMail() {
+        return this.http.get(this.getBaseUrl() + "user/sendValidation")
+    }
+    mailValidate(id:number) {
+        let params = new HttpParams().set("id", id);
+        return this.http.get(this.getBaseUrl() + "public/emailValidate", {params})
     }
 
 }
