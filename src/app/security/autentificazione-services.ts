@@ -25,13 +25,12 @@ export class AutentificazioneServices {
             );
     }
     me(): Observable<MeDTO> {
-        console.log("execute me")
         return this.http.get<MeDTO>(this.getBaseUrl() + "user/me").pipe(
             tap(user => this.authServices.setAutentificated(user))
         );
     }
     logout(){
-        return this.http.post(this.getBaseUrl() + 'public/logout', {}, { withCredentials: true })
+        return this.http.post(this.getBaseUrl() + 'user/logout', {}, { withCredentials: true })
     }
     /*
     * Contiene la richiesta di refresh in corso.
